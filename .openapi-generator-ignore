@@ -1,0 +1,14 @@
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want.
+test/*
+git_push.sh
+.travis.yml
+# the stock response wrapper no call returns, and a copy of the api description the
+# module does not need: the api reference is published
+response.go
+api/openapi.yaml
+# Hand-written, for the public repository this client is mirrored to: its release workflow
+# and its contributing note. No generator may write there, nor add a workflow of its own.
+.github/*
+.github/**
+CONTRIBUTING.md
