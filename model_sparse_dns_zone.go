@@ -37,17 +37,17 @@ type SparseDNSZone struct {
 	DNSSEC *bool `json:"dnssec,omitempty"`
 	// Whether or not the zone is managed through the domain
 	Managed *bool `json:"managed,omitempty"`
-	// The email address of the hostmaster
+	// The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
 	HostMaster *string `json:"hostMaster,omitempty"`
-	// The time when the slave will try to refresh the zone from the master, in seconds
+	// The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
 	Refresh *int32 `json:"refresh,omitempty"`
-	// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
+	// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
 	Retry *int32 `json:"retry,omitempty"`
-	// Indicates when the zone data is no longer authoritative, in seconds
+	// Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
 	Expire *int32 `json:"expire,omitempty"`
-	// The duration that the record may be cached, in seconds
+	// The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
 	TTL *int32 `json:"ttl,omitempty"`
-	// The default DNS records of the zone
+	// The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
 	DefaultRecords []DNSRecord `json:"defaultRecords,omitempty"`
 	// The DNS records of the zone
 	Records []DNSRecord `json:"records,omitempty"`

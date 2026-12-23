@@ -14,6 +14,8 @@ type ObjectExists struct {
 	ObjectType string `json:"objectType"`
 	// The identifier of the object that already exist
 	Identifier string `json:"identifier"`
+	// The id of the conflicting process, when the existing object is a process of the same customer
+	ProcessID *int64 `json:"processId,omitempty"`
 }
 
 type _ObjectExists ObjectExists
@@ -49,6 +51,15 @@ func (o *ObjectExists) GetIdentifier() string {
 	return o.Identifier
 }
 
+// GetProcessID returns the ProcessID field value if set, zero value otherwise.
+func (o *ObjectExists) GetProcessID() int64 {
+	if o == nil || isNil(o.ProcessID) {
+		var ret int64
+		return ret
+	}
+	return *o.ProcessID
+}
+
 func (o ObjectExists) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.toMap()
 	if err != nil {
@@ -69,6 +80,9 @@ func (o ObjectExists) toMap() (map[string]interface{}, error) {
 	}
 	toSerialize["objectType"] = o.ObjectType
 	toSerialize["identifier"] = o.Identifier
+	if !isNil(o.ProcessID) {
+		toSerialize["processId"] = o.ProcessID
+	}
 	return toSerialize, nil
 }
 
@@ -83,6 +97,7 @@ func (o *ObjectExists) UnmarshalJSON(data []byte) (err error) {
 	var own struct {
 		ObjectType string `json:"objectType"`
 		Identifier string `json:"identifier"`
+		ProcessID  *int64 `json:"processId,omitempty"`
 	}
 
 	// a field this client does not know is ignored, not an error: the api may add one
@@ -93,6 +108,7 @@ func (o *ObjectExists) UnmarshalJSON(data []byte) (err error) {
 	}
 	o.ObjectType = own.ObjectType
 	o.Identifier = own.Identifier
+	o.ProcessID = own.ProcessID
 	return nil
 }
 

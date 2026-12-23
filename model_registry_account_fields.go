@@ -17,6 +17,7 @@ var RegistryAccountFields = struct {
 	LoginName                        RegistryAccountFieldValue
 	SendWDRPNotifications            RegistryAccountFieldValue
 	SendERRPNotifications            RegistryAccountFieldValue
+	ShowRdapReseller                 RegistryAccountFieldValue
 	Tlds                             RegistryAccountFieldValue
 	IANAID                           RegistryAccountFieldValue
 	RegistrarIdentifier              RegistryAccountFieldValue
@@ -35,6 +36,7 @@ var RegistryAccountFields = struct {
 	LoginName:                        RegistryAccountFieldValue{value: "loginName"},
 	SendWDRPNotifications:            RegistryAccountFieldValue{value: "sendWdrpNotifications"},
 	SendERRPNotifications:            RegistryAccountFieldValue{value: "sendErrpNotifications"},
+	ShowRdapReseller:                 RegistryAccountFieldValue{value: "showRdapReseller"},
 	Tlds:                             RegistryAccountFieldValue{value: "tlds"},
 	IANAID:                           RegistryAccountFieldValue{value: "ianaId"},
 	RegistrarIdentifier:              RegistryAccountFieldValue{value: "registrarIdentifier"},

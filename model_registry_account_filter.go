@@ -26,6 +26,8 @@ var RegistryAccountFilter = struct {
 	SendWDRPNotifications BooleanField[rtrRegistryAccountCondition]
 	// SendERRPNotifications is `sendErrpNotifications`, a boolean. The listing can also order by it.
 	SendERRPNotifications BooleanField[rtrRegistryAccountCondition]
+	// ShowRdapReseller is `showRdapReseller`, a boolean. The listing can also order by it.
+	ShowRdapReseller BooleanField[rtrRegistryAccountCondition]
 	// IANAID is `ianaId`, an integer. The listing can also order by it.
 	IANAID NumberField[int32, rtrRegistryAccountCondition]
 	// RegistrarIdentifier is `registrarIdentifier`, a string. The listing can also order by it.
@@ -56,6 +58,7 @@ var RegistryAccountFilter = struct {
 	LoginName:                        TextField[rtrRegistryAccountCondition]{field: "loginName"},
 	SendWDRPNotifications:            BooleanField[rtrRegistryAccountCondition]{field: "sendWdrpNotifications"},
 	SendERRPNotifications:            BooleanField[rtrRegistryAccountCondition]{field: "sendErrpNotifications"},
+	ShowRdapReseller:                 BooleanField[rtrRegistryAccountCondition]{field: "showRdapReseller"},
 	IANAID:                           NumberField[int32, rtrRegistryAccountCondition]{field: "ianaId"},
 	RegistrarIdentifier:              TextField[rtrRegistryAccountCondition]{field: "registrarIdentifier"},
 	RegistrarSignature:               TextField[rtrRegistryAccountCondition]{field: "registrarSignature"},

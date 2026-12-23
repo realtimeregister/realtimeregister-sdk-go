@@ -39,8 +39,8 @@ type ContactInfo struct {
 	Status []ContactStatus `json:"status,omitempty"`
 	// Registry contact id
 	ID string `json:"id"`
-	// Registry contact auth code
-	Authcode string `json:"authcode"`
+	// Registry contact auth code, when the registry has one
+	Authcode *string `json:"authcode,omitempty"`
 	// Registrar of contact
 	Registrar *string `json:"registrar,omitempty"`
 }
@@ -49,10 +49,9 @@ type _ContactInfo ContactInfo
 
 // NewContactInfo returns a ContactInfo with the properties the api requires, and no
 // other: a property left unset is not sent.
-func NewContactInfo(iD string, authcode string) *ContactInfo {
+func NewContactInfo(iD string) *ContactInfo {
 	this := ContactInfo{}
 	this.ID = iD
-	this.Authcode = authcode
 	return &this
 }
 
@@ -192,14 +191,13 @@ func (o *ContactInfo) GetID() string {
 	return o.ID
 }
 
-// GetAuthcode returns the Authcode field value
+// GetAuthcode returns the Authcode field value if set, zero value otherwise.
 func (o *ContactInfo) GetAuthcode() string {
-	if o == nil {
+	if o == nil || isNil(o.Authcode) {
 		var ret string
 		return ret
 	}
-
-	return o.Authcode
+	return *o.Authcode
 }
 
 // GetRegistrar returns the Registrar field value if set, zero value otherwise.
@@ -264,7 +262,9 @@ func (o ContactInfo) toMap() (map[string]interface{}, error) {
 		toSerialize["status"] = o.Status
 	}
 	toSerialize["id"] = o.ID
-	toSerialize["authcode"] = o.Authcode
+	if !isNil(o.Authcode) {
+		toSerialize["authcode"] = o.Authcode
+	}
 	if !isNil(o.Registrar) {
 		toSerialize["registrar"] = o.Registrar
 	}

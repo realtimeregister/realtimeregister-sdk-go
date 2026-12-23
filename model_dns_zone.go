@@ -36,18 +36,18 @@ type DNSZone struct {
 	DNSSEC bool `json:"dnssec"`
 	// Whether or not the zone is managed through the domain
 	Managed bool `json:"managed"`
-	// The email address of the hostmaster
-	HostMaster string `json:"hostMaster"`
-	// The time when the slave will try to refresh the zone from the master, in seconds
-	Refresh int32 `json:"refresh"`
-	// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
-	Retry int32 `json:"retry"`
-	// Indicates when the zone data is no longer authoritative, in seconds
-	Expire int32 `json:"expire"`
-	// The duration that the record may be cached, in seconds
-	TTL int32 `json:"ttl"`
-	// The default DNS records of the zone
-	DefaultRecords []DNSRecord `json:"defaultRecords"`
+	// The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
+	HostMaster *string `json:"hostMaster,omitempty"`
+	// The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
+	Refresh *int32 `json:"refresh,omitempty"`
+	// The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
+	Retry *int32 `json:"retry,omitempty"`
+	// Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
+	Expire *int32 `json:"expire,omitempty"`
+	// The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
+	TTL *int32 `json:"ttl,omitempty"`
+	// The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
+	DefaultRecords []DNSRecord `json:"defaultRecords,omitempty"`
 	// The DNS records of the zone
 	Records []DNSRecord `json:"records,omitempty"`
 }
@@ -56,7 +56,7 @@ type _DnsZone DNSZone
 
 // NewDNSZone returns a DNSZone with the properties the api requires, and no
 // other: a property left unset is not sent.
-func NewDNSZone(iD int64, createdDate time.Time, customer string, name string, service DNSService, dnssec bool, managed bool, hostMaster string, refresh int32, retry int32, expire int32, ttl int32, defaultRecords []DNSRecord) *DNSZone {
+func NewDNSZone(iD int64, createdDate time.Time, customer string, name string, service DNSService, dnssec bool, managed bool) *DNSZone {
 	this := DNSZone{}
 	this.ID = iD
 	this.CreatedDate = createdDate
@@ -65,12 +65,6 @@ func NewDNSZone(iD int64, createdDate time.Time, customer string, name string, s
 	this.Service = service
 	this.DNSSEC = dnssec
 	this.Managed = managed
-	this.HostMaster = hostMaster
-	this.Refresh = refresh
-	this.Retry = retry
-	this.Expire = expire
-	this.TTL = ttl
-	this.DefaultRecords = defaultRecords
 	return &this
 }
 
@@ -198,63 +192,57 @@ func (o *DNSZone) GetManaged() bool {
 	return o.Managed
 }
 
-// GetHostMaster returns the HostMaster field value
+// GetHostMaster returns the HostMaster field value if set, zero value otherwise.
 func (o *DNSZone) GetHostMaster() string {
-	if o == nil {
+	if o == nil || isNil(o.HostMaster) {
 		var ret string
 		return ret
 	}
-
-	return o.HostMaster
+	return *o.HostMaster
 }
 
-// GetRefresh returns the Refresh field value
+// GetRefresh returns the Refresh field value if set, zero value otherwise.
 func (o *DNSZone) GetRefresh() int32 {
-	if o == nil {
+	if o == nil || isNil(o.Refresh) {
 		var ret int32
 		return ret
 	}
-
-	return o.Refresh
+	return *o.Refresh
 }
 
-// GetRetry returns the Retry field value
+// GetRetry returns the Retry field value if set, zero value otherwise.
 func (o *DNSZone) GetRetry() int32 {
-	if o == nil {
+	if o == nil || isNil(o.Retry) {
 		var ret int32
 		return ret
 	}
-
-	return o.Retry
+	return *o.Retry
 }
 
-// GetExpire returns the Expire field value
+// GetExpire returns the Expire field value if set, zero value otherwise.
 func (o *DNSZone) GetExpire() int32 {
-	if o == nil {
+	if o == nil || isNil(o.Expire) {
 		var ret int32
 		return ret
 	}
-
-	return o.Expire
+	return *o.Expire
 }
 
-// GetTTL returns the TTL field value
+// GetTTL returns the TTL field value if set, zero value otherwise.
 func (o *DNSZone) GetTTL() int32 {
-	if o == nil {
+	if o == nil || isNil(o.TTL) {
 		var ret int32
 		return ret
 	}
-
-	return o.TTL
+	return *o.TTL
 }
 
-// GetDefaultRecords returns the DefaultRecords field value
+// GetDefaultRecords returns the DefaultRecords field value if set, zero value otherwise.
 func (o *DNSZone) GetDefaultRecords() []DNSRecord {
-	if o == nil {
+	if o == nil || isNil(o.DefaultRecords) {
 		var ret []DNSRecord
 		return ret
 	}
-
 	return o.DefaultRecords
 }
 
@@ -302,12 +290,24 @@ func (o DNSZone) toMap() (map[string]interface{}, error) {
 	}
 	toSerialize["dnssec"] = o.DNSSEC
 	toSerialize["managed"] = o.Managed
-	toSerialize["hostMaster"] = o.HostMaster
-	toSerialize["refresh"] = o.Refresh
-	toSerialize["retry"] = o.Retry
-	toSerialize["expire"] = o.Expire
-	toSerialize["ttl"] = o.TTL
-	toSerialize["defaultRecords"] = o.DefaultRecords
+	if !isNil(o.HostMaster) {
+		toSerialize["hostMaster"] = o.HostMaster
+	}
+	if !isNil(o.Refresh) {
+		toSerialize["refresh"] = o.Refresh
+	}
+	if !isNil(o.Retry) {
+		toSerialize["retry"] = o.Retry
+	}
+	if !isNil(o.Expire) {
+		toSerialize["expire"] = o.Expire
+	}
+	if !isNil(o.TTL) {
+		toSerialize["ttl"] = o.TTL
+	}
+	if !isNil(o.DefaultRecords) {
+		toSerialize["defaultRecords"] = o.DefaultRecords
+	}
 	if !isNil(o.Records) {
 		toSerialize["records"] = o.Records
 	}

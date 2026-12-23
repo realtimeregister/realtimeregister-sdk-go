@@ -17,6 +17,8 @@ type RegistryAccount struct {
 	SendWDRPNotifications bool `json:"sendWdrpNotifications"`
 	// Whether or not ERRP or equivalent notifications are enabled
 	SendERRPNotifications bool `json:"sendErrpNotifications"`
+	// Whether or not the reseller is shown in RDAP responses
+	ShowRdapReseller bool `json:"showRdapReseller"`
 	// The TLDs activated on this account
 	Tlds []string `json:"tlds,omitempty"`
 	// IANA ID of the registrar, only for gTLD registries
@@ -45,12 +47,13 @@ type _RegistryAccount RegistryAccount
 
 // NewRegistryAccount returns a RegistryAccount with the properties the api requires, and no
 // other: a property left unset is not sent.
-func NewRegistryAccount(name string, loginName string, sendWdrpNotifications bool, sendErrpNotifications bool, registrantChangeApprovalRequired bool, registrantChangeTransferLock bool, allowDesignatedAgent ApprovalType, owner string, registry string) *RegistryAccount {
+func NewRegistryAccount(name string, loginName string, sendWdrpNotifications bool, sendErrpNotifications bool, showRdapReseller bool, registrantChangeApprovalRequired bool, registrantChangeTransferLock bool, allowDesignatedAgent ApprovalType, owner string, registry string) *RegistryAccount {
 	this := RegistryAccount{}
 	this.Name = name
 	this.LoginName = loginName
 	this.SendWDRPNotifications = sendWdrpNotifications
 	this.SendERRPNotifications = sendErrpNotifications
+	this.ShowRdapReseller = showRdapReseller
 	this.RegistrantChangeApprovalRequired = registrantChangeApprovalRequired
 	this.RegistrantChangeTransferLock = registrantChangeTransferLock
 	this.AllowDesignatedAgent = allowDesignatedAgent
@@ -97,6 +100,16 @@ func (o *RegistryAccount) GetSendERRPNotifications() bool {
 	}
 
 	return o.SendERRPNotifications
+}
+
+// GetShowRdapReseller returns the ShowRdapReseller field value
+func (o *RegistryAccount) GetShowRdapReseller() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.ShowRdapReseller
 }
 
 // GetTlds returns the Tlds field value if set, zero value otherwise.
@@ -217,6 +230,7 @@ func (o RegistryAccount) toMap() (map[string]interface{}, error) {
 	toSerialize["loginName"] = o.LoginName
 	toSerialize["sendWdrpNotifications"] = o.SendWDRPNotifications
 	toSerialize["sendErrpNotifications"] = o.SendERRPNotifications
+	toSerialize["showRdapReseller"] = o.ShowRdapReseller
 	if !isNil(o.Tlds) {
 		toSerialize["tlds"] = o.Tlds
 	}

@@ -18,6 +18,8 @@ type SparseRegistryAccount struct {
 	SendWDRPNotifications *bool `json:"sendWdrpNotifications,omitempty"`
 	// Whether or not ERRP or equivalent notifications are enabled
 	SendERRPNotifications *bool `json:"sendErrpNotifications,omitempty"`
+	// Whether or not the reseller is shown in RDAP responses
+	ShowRdapReseller *bool `json:"showRdapReseller,omitempty"`
 	// The TLDs activated on this account
 	Tlds []string `json:"tlds,omitempty"`
 	// IANA ID of the registrar, only for gTLD registries
@@ -83,6 +85,15 @@ func (o *SparseRegistryAccount) GetSendERRPNotifications() bool {
 		return ret
 	}
 	return *o.SendERRPNotifications
+}
+
+// GetShowRdapReseller returns the ShowRdapReseller field value if set, zero value otherwise.
+func (o *SparseRegistryAccount) GetShowRdapReseller() bool {
+	if o == nil || isNil(o.ShowRdapReseller) {
+		var ret bool
+		return ret
+	}
+	return *o.ShowRdapReseller
 }
 
 // GetTlds returns the Tlds field value if set, zero value otherwise.
@@ -205,6 +216,9 @@ func (o SparseRegistryAccount) toMap() (map[string]interface{}, error) {
 	}
 	if !isNil(o.SendERRPNotifications) {
 		toSerialize["sendErrpNotifications"] = o.SendERRPNotifications
+	}
+	if !isNil(o.ShowRdapReseller) {
+		toSerialize["showRdapReseller"] = o.ShowRdapReseller
 	}
 	if !isNil(o.Tlds) {
 		toSerialize["tlds"] = o.Tlds

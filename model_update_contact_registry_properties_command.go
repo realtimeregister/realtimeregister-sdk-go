@@ -3,37 +3,32 @@
 package realtimeregister
 
 import (
-	"bytes"
 	"encoding/json"
 )
 
 // UpdateContactRegistryPropertiesCommand Command to update registry-specific properties of a contact.
 type UpdateContactRegistryPropertiesCommand struct {
-	// Contact registry properties, map of property name and property value
-	Properties map[string]string `json:"properties"`
+	// Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
+	Properties map[string]string `json:"properties,omitempty"`
 }
-
-type _UpdateContactRegistryPropertiesCommand UpdateContactRegistryPropertiesCommand
 
 // NewUpdateContactRegistryPropertiesCommand returns a UpdateContactRegistryPropertiesCommand with the properties the api requires, and no
 // other: a property left unset is not sent.
-func NewUpdateContactRegistryPropertiesCommand(properties map[string]string) *UpdateContactRegistryPropertiesCommand {
+func NewUpdateContactRegistryPropertiesCommand() *UpdateContactRegistryPropertiesCommand {
 	this := UpdateContactRegistryPropertiesCommand{}
-	this.Properties = properties
 	return &this
 }
 
-// GetProperties returns the Properties field value
+// GetProperties returns the Properties field value if set, zero value otherwise.
 func (o *UpdateContactRegistryPropertiesCommand) GetProperties() map[string]string {
-	if o == nil {
+	if o == nil || isNil(o.Properties) {
 		var ret map[string]string
 		return ret
 	}
-
 	return o.Properties
 }
 
-// SetProperties sets field value
+// SetProperties sets the Properties field.
 func (o *UpdateContactRegistryPropertiesCommand) SetProperties(v map[string]string) {
 	o.Properties = v
 }
@@ -48,23 +43,8 @@ func (o UpdateContactRegistryPropertiesCommand) MarshalJSON() ([]byte, error) {
 
 func (o UpdateContactRegistryPropertiesCommand) toMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["properties"] = o.Properties
-	return toSerialize, nil
-}
-
-func (o *UpdateContactRegistryPropertiesCommand) UnmarshalJSON(data []byte) (err error) {
-	varUpdateContactRegistryPropertiesCommand := _UpdateContactRegistryPropertiesCommand{}
-
-	// a field this client does not know is ignored, not an error: the api may add one
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.UseNumber() // as rtrUnmarshal: an untyped number is a json.Number
-	err = decoder.Decode(&varUpdateContactRegistryPropertiesCommand)
-
-	if err != nil {
-		return err
+	if !isNil(o.Properties) {
+		toSerialize["properties"] = o.Properties
 	}
-
-	*o = UpdateContactRegistryPropertiesCommand(varUpdateContactRegistryPropertiesCommand)
-
-	return err
+	return toSerialize, nil
 }

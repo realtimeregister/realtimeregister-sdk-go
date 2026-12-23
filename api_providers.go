@@ -1537,6 +1537,7 @@ func (r ListRegistryAccountsRequest) Execute() (*RegistryAccountsList, *http.Res
 //	| loginName                        | String              | ✓        |
 //	| sendWdrpNotifications            | Boolean             | ✓        |
 //	| sendErrpNotifications            | Boolean             | ✓        |
+//	| showRdapReseller                 | Boolean             | ✓        |
 //	| ianaId                           | Integer             | ✓        |
 //	| registrarIdentifier              | String              | ✓        |
 //	| registrarSignature               | String              | ✓        |

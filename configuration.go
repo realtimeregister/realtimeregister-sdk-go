@@ -18,7 +18,7 @@ type configuration struct {
 func newConfiguration() *configuration {
 	return &configuration{
 		defaultHeader: map[string]string{},
-		userAgent:     "rtr-go/0.1.0",
+		userAgent:     "rtr-go/0.1.1",
 		httpClient:    http.DefaultClient,
 	}
 }

@@ -3,7 +3,7 @@
 The go client for the [Realtime Register API](https://realtimeregister.com/docs/api/): domains,
 contacts, DNS, SSL certificates, processes and notifications, as typed go.
 
-- API version: 2.18.0
+- API version: 2.18.1
 
 ## Installation
 

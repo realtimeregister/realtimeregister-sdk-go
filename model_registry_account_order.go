@@ -30,6 +30,10 @@ var RegistryAccountOrder = struct {
 	SendERRPNotifications RegistryAccountOrderValue
 	// SendERRPNotificationsDesc: By sendErrpNotifications, descending.
 	SendERRPNotificationsDesc RegistryAccountOrderValue
+	// ShowRdapReseller: By showRdapReseller, ascending.
+	ShowRdapReseller RegistryAccountOrderValue
+	// ShowRdapResellerDesc: By showRdapReseller, descending.
+	ShowRdapResellerDesc RegistryAccountOrderValue
 	// IANAID: By ianaId, ascending.
 	IANAID RegistryAccountOrderValue
 	// IANAIDDesc: By ianaId, descending.
@@ -79,6 +83,8 @@ var RegistryAccountOrder = struct {
 	SendWDRPNotificationsDesc:            RegistryAccountOrderValue{value: "-sendWdrpNotifications"},
 	SendERRPNotifications:                RegistryAccountOrderValue{value: "sendErrpNotifications"},
 	SendERRPNotificationsDesc:            RegistryAccountOrderValue{value: "-sendErrpNotifications"},
+	ShowRdapReseller:                     RegistryAccountOrderValue{value: "showRdapReseller"},
+	ShowRdapResellerDesc:                 RegistryAccountOrderValue{value: "-showRdapReseller"},
 	IANAID:                               RegistryAccountOrderValue{value: "ianaId"},
 	IANAIDDesc:                           RegistryAccountOrderValue{value: "-ianaId"},
 	RegistrarIdentifier:                  RegistryAccountOrderValue{value: "registrarIdentifier"},
